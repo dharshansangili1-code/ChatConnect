@@ -1,0 +1,38 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ChatConnect</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="logo">ChatConnect</div>
+
+        <h1>Welcome to ChatConnect!</h1>
+
+        <p>Your messages. Your people. Real-time connection.</p>
+
+        <button onclick="showMessage()">Get Started</button>
+
+        <p id="message"></p>
+
+    </div>
+
+    <script>
+        function showMessage() {
+            document.getElementById("message").innerText =
+            "Welcome! Your ChatConnect application is working.";
+        }
+    </script>
+
+</body>
+</html>

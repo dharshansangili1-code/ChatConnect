@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChatConnect</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/chat.css') }}">
+</head>
+<body>
+
+    <div class="chat-container">
+
+        <aside class="sidebar">
+            <div class="create-group-link">
+    <a href="{{ url_for('create_group') }}">
+        + Create New Group
+    </a>
+</div>
+            <div class="sidebar-header">
+                <h2>ChatConnect</h2>
+                <a href="/logout">Logout</a>
+            </div>
+
+            <div class="profile">
+                <h3>{{ session.username }}</h3>
+                <p>Online</p>
+            </div>
+
+<div class="search-box">
+    <input
+        type="text"
+        id="contactSearch"
+        placeholder="Search contacts..."
+        autocomplete="off" >
+</div>
+
+<div class="contacts">
+    <h3>Contacts</h3>
+
+    {% if users %}
+        {% for user in users %}
+
+            <a href="{{ url_for('private_chat', receiver_id=user.id) }}"
+               class="contact-item">
+
+                <div class="contact-avatar">
+                    {{ user.username[0]|upper }}
+                </div>
+
+                <div class="contact-info">
+                    <h4>{{ user.username }}</h4>
+                    <p>
+                        {{ user.status_message or "Hey there! I am using ChatConnect." }}
+                    </p>
+                </div>
+
+                <span
+    class="online-dot {% if user.is_online %}online{% else %}offline{% endif %}"
+    data-user-id="{{ user.id }}">
+</span>
+
+            </a>
+
+        {% endfor %}
+    {% else %}
+        <p>No other users registered yet.</p>
+    {% endif %}
+</div>
+        </aside>
+<main class="chat-area">
+
+    {% if receiver %}
+
+        <div class="private-chat">
+
+            <div class="private-chat-header">
+                <div class="contact-avatar">
+                    {{ receiver.username[0]|upper }}
+                </div>
+
+                <h3>{{ receiver.username }}</h3>
+            </div>
+
+            <div class="messages-area" id="messagesArea">
+
+   
+       {% for message in messages %}
+
+    {% if message.sender_id == session.user_id %}
+        <div class="message sent">
+            <div class="message-text">{{ message.message }}</div>
+            <small class="message-time">
+                {{ message.created_at.strftime('%I:%M %p') }}
+            </small>
+        </div>
+    {% else %}
+        <div class="message received">
+            <div class="message-text">{{ message.message }}</div>
+            <small class="message-time">
+                {{ message.created_at.strftime('%I:%M %p') }}
+            </small>
+        </div>
+    {% endif %}
+
+{% endfor %}
+
+            </div>
+
+<form class="message-input" id="messageForm"
+      data-current-user-id="{{ session['user_id'] }}"
+      data-receiver-id="{{ receiver.id }}">
+
+    <input
+        type="text"
+        id="messageInput"
+        name="message"
+        placeholder="Type a message..."
+        autocomplete="off"
+        maxlength="5000"
+        required
+    >
+
+    <button type="submit">Send</button>
+
+</form>
+
+        </div>
+
+    {% else %}
+
+        <div class="welcome-screen">
+            <h1>Welcome to ChatConnect!</h1>
+            <p>Select a contact to start chatting.</p>
+        </div>
+
+    {% endif %}
+
+{% if receiver %}
+
+{% endif %}
+
+</main>
+    </div>
+    <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+<script src="{{ url_for('static', filename='js/chat.js') }}"></script>
+</body>
+</html>
