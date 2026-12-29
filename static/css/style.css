@@ -1,60 +1,82 @@
 
-/* =========================
-   CHATCONNECT GLOBAL STYLE
-========================= */
+/* ==========================================
+   CHATCONNECT - GLOBAL & AUTHENTICATION CSS
+   File: static/css/style.css
+========================================== */
+
+:root {
+    --wa-dark: #075e54;
+    --wa-green: #128c7e;
+    --wa-bright: #25d366;
+    --wa-light: #dcf8c6;
+    --wa-bg: #f0f2f5;
+    --wa-text: #111b21;
+    --wa-muted: #667781;
+    --wa-border: #e9edef;
+    --white: #ffffff;
+}
 
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: Arial, Helvetica, sans-serif;
+}
+
+html {
+    min-height: 100%;
 }
 
 body {
     min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background: #e9f5ee;
-    padding: 20px;
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--wa-text);
+    background: var(--wa-bg);
+    line-height: 1.5;
 }
 
-/* =========================
-   AUTHENTICATION CONTAINER
-========================= */
+button,
+input {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+a {
+    text-decoration: none;
+}
+
+/* ==========================================
+   LOGIN AND REGISTER
+========================================== */
 
 .auth-container {
-    width: 100%;
+    width: calc(100% - 32px);
     max-width: 430px;
-    background: #ffffff;
-    margin: auto;
-    padding: 40px;
-    border-radius: 18px;
-    box-shadow: 0 8px 35px rgba(0, 0, 0, 0.10);
+    margin: 8vh auto;
+    padding: 38px 34px;
+    background: var(--white);
+    border: 1px solid var(--wa-border);
+    border-radius: 14px;
+    box-shadow: 0 8px 35px rgba(11, 20, 26, 0.10);
 }
 
-/* =========================
-   HEADINGS
-========================= */
-
 .auth-container h1 {
+    margin-bottom: 8px;
+    color: var(--wa-dark);
+    font-size: 32px;
+    font-weight: 800;
     text-align: center;
-    color: #075e54;
-    font-size: 34px;
-    font-weight: bold;
-    margin-bottom: 12px;
 }
 
 .auth-container h2 {
-    text-align: center;
-    color: #333333;
+    margin-bottom: 28px;
+    color: var(--wa-text);
     font-size: 21px;
-    margin-bottom: 30px;
+    font-weight: 600;
+    text-align: center;
 }
-
-/* =========================
-   FORM DESIGN
-========================= */
 
 .auth-container form {
     display: flex;
@@ -65,108 +87,301 @@ body {
 .form-group {
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 7px;
     width: 100%;
 }
 
 .form-group label {
+    color: #3b4a54;
     font-size: 14px;
     font-weight: 600;
-    color: #333333;
 }
 
 .form-group input {
     width: 100%;
-    height: 46px;
+    height: 47px;
     padding: 0 14px;
-    border: 1px solid #d5d5d5;
+    color: var(--wa-text);
+    background: #f7f9fa;
+    border: 1px solid #d8dfe3;
     border-radius: 8px;
-    background: #fafafa;
-    font-size: 14px;
     outline: none;
-    transition: 0.3s;
+    transition: 0.2s ease;
 }
 
 .form-group input:focus {
-    border-color: #25d366;
-    background: #ffffff;
-    box-shadow: 0 0 5px rgba(37, 211, 102, 0.2);
+    background: #fff;
+    border-color: var(--wa-green);
+    box-shadow: 0 0 0 3px rgba(18, 140, 126, 0.12);
 }
 
 .form-group input::placeholder {
-    color: #999999;
+    color: #9aa5ab;
 }
-
-/* =========================
-   BUTTON
-========================= */
 
 .auth-container button {
     width: 100%;
-    height: 48px;
+    height: 47px;
     margin-top: 5px;
+    color: #fff;
+    background: var(--wa-dark);
     border: none;
     border-radius: 8px;
-    background: #075e54;
-    color: white;
-    font-size: 16px;
-    font-weight: bold;
-    cursor: pointer;
-    transition: 0.3s;
+    font-weight: 700;
+    transition: 0.2s ease;
 }
 
 .auth-container button:hover {
-    background: #128c7e;
-    transform: translateY(-2px);
+    background: var(--wa-green);
 }
 
-/* =========================
-   REGISTER / LOGIN LINK
-========================= */
-
 .register-link {
-    text-align: center;
-    margin-top: 25px;
-    color: #555555;
+    margin-top: 23px;
+    color: var(--wa-muted);
     font-size: 14px;
+    text-align: center;
 }
 
 .register-link a {
-    color: #075e54;
-    font-weight: bold;
-    text-decoration: none;
+    color: var(--wa-green);
+    font-weight: 700;
 }
 
 .register-link a:hover {
     text-decoration: underline;
 }
 
-/* =========================
-   FLASH MESSAGE
-========================= */
+/* Login flash messages */
 
-.message {
+.auth-container .message {
+    margin-bottom: 14px;
+    padding: 10px;
+    color: #9b2727;
+    background: #fff0f0;
+    border-radius: 7px;
+    font-size: 13px;
     text-align: center;
-    color: #075e54;
-    font-size: 14px;
-    margin-bottom: 15px;
 }
 
-/* =========================
-   MOBILE RESPONSIVE
-========================= */
+/* ==========================================
+   CREATE GROUP PAGE
+   groups.html loads this stylesheet
+========================================== */
 
-@media (max-width: 480px) {
+.group-page {
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 16px;
+    background:
+        linear-gradient(135deg, #e7f5f1, #f0f2f5);
+}
 
-    .auth-container {
-        padding: 28px 22px;
+.group-create-container {
+    width: 100%;
+    max-width: 470px;
+    padding: 35px;
+    background: #fff;
+    border: 1px solid var(--wa-border);
+    border-radius: 15px;
+    box-shadow: 0 10px 35px rgba(11, 20, 26, 0.10);
+}
+
+.group-create-container h1 {
+    margin-bottom: 9px;
+    color: var(--wa-dark);
+    font-size: 27px;
+    font-weight: 750;
+    text-align: center;
+}
+
+.group-create-container > p {
+    margin-bottom: 25px;
+    color: var(--wa-muted);
+    font-size: 14px;
+    text-align: center;
+}
+
+.group-create-container form {
+    display: flex;
+    flex-direction: column;
+    gap: 17px;
+}
+
+.group-create-container input[type="text"] {
+    width: 100%;
+    height: 48px;
+    padding: 0 14px;
+    color: var(--wa-text);
+    background: #f8fafb;
+    border: 1px solid #dce2e5;
+    border-radius: 8px;
+    outline: none;
+}
+
+.group-create-container input[type="text"]:focus {
+    background: #fff;
+    border-color: var(--wa-green);
+    box-shadow: 0 0 0 3px rgba(18, 140, 126, 0.10);
+}
+
+.group-create-container h3 {
+    margin-top: 5px;
+    color: var(--wa-text);
+    font-size: 16px;
+}
+
+/* Member list */
+
+.group-member-list {
+    width: 100%;
+    max-height: 260px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    overflow-y: auto;
+    padding: 8px;
+    background: #f8fafb;
+    border: 1px solid var(--wa-border);
+    border-radius: 9px;
+}
+
+.group-member-option {
+    width: 100%;
+    min-height: 48px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    color: #263238;
+    background: #fff;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.group-member-option:hover {
+    background: #eaf7f2;
+    border-color: #d1eee3;
+}
+
+.group-member-option input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--wa-green);
+    cursor: pointer;
+}
+
+.group-member-option span {
+    font-size: 14px;
+    font-weight: 500;
+}
+
+/* Create button */
+
+.group-create-container button {
+    width: 100%;
+    min-height: 47px;
+    margin-top: 5px;
+    padding: 12px;
+    color: #fff;
+    background: var(--wa-dark);
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 700;
+    transition: 0.2s ease;
+}
+
+.group-create-container button:hover {
+    background: var(--wa-green);
+    transform: translateY(-1px);
+}
+
+/* Back to chat */
+
+.group-create-container .create-group-link {
+    margin-top: 22px;
+    text-align: center;
+}
+
+.create-group-link a {
+    color: var(--wa-green);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.create-group-link a:hover {
+    color: var(--wa-dark);
+}
+
+/* ==========================================
+   HOME PAGE
+========================================== */
+
+.container {
+    width: calc(100% - 32px);
+    max-width: 650px;
+    margin: 12vh auto;
+    padding: 45px 35px;
+    background: #fff;
+    border-radius: 15px;
+    box-shadow: 0 8px 35px rgba(11, 20, 26, 0.08);
+    text-align: center;
+}
+
+.container .logo {
+    margin-bottom: 20px;
+    color: var(--wa-dark);
+    font-size: 32px;
+    font-weight: 800;
+}
+
+.container h1 {
+    margin-bottom: 12px;
+    font-size: 26px;
+}
+
+.container p {
+    margin-bottom: 20px;
+    color: var(--wa-muted);
+}
+
+.container button {
+    padding: 12px 28px;
+    color: #fff;
+    background: var(--wa-dark);
+    border: none;
+    border-radius: 8px;
+    font-weight: 700;
+}
+
+.container button:hover {
+    background: var(--wa-green);
+}
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media (max-width: 520px) {
+    .auth-container,
+    .group-create-container {
+        padding: 27px 20px;
     }
 
     .auth-container h1 {
-        font-size: 28px;
+        font-size: 27px;
     }
 
-    .auth-container h2 {
-        font-size: 19px;
+    .group-create-container h1 {
+        font-size: 23px;
+    }
+
+    .container {
+        padding: 30px 20px;
     }
 }
