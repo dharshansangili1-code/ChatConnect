@@ -385,3 +385,87 @@ a {
         padding: 30px 20px;
     }
 }
+
+/* ==========================================
+   CHATCONNECT - FINAL UI POLISH
+========================================== */
+
+/* Smooth page transitions */
+button,
+a,
+input {
+    transition: all 0.2s ease;
+}
+
+/* Better authentication card */
+.auth-container {
+    animation: cardAppear 0.4s ease;
+}
+
+@keyframes cardAppear {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Better input focus */
+.form-group input:focus {
+    border-color: var(--wa-green);
+    box-shadow: 0 0 0 3px rgba(18, 140, 126, 0.12);
+}
+
+/* Button hover */
+.auth-container button:hover,
+.group-create-container button:hover,
+.container button:hover {
+    background: var(--wa-green);
+    transform: translateY(-1px);
+}
+
+/* Better group member selection */
+.group-member-option:has(input:checked) {
+    background: #e5f7ed;
+    border-color: var(--wa-green);
+}
+
+/* Better scrollbar */
+.group-member-list::-webkit-scrollbar {
+    width: 5px;
+}
+
+.group-member-list::-webkit-scrollbar-thumb {
+    background: #c8d0d4;
+    border-radius: 10px;
+}
+
+/* Mobile layout */
+@media (max-width: 520px) {
+    .auth-container {
+        margin: 5vh auto;
+    }
+
+    .group-create-container {
+        padding: 24px 18px;
+    }
+}
+
+/* GROUP CREATION ALERT */
+.group-alert {
+    margin-bottom: 15px;
+    padding: 12px;
+    color: #075e54;
+    background: #e0f5eb;
+    border: 1px solid #b7e4d0;
+    border-radius: 8px;
+    font-size: 13px;
+}
+
+#selectedCount {
+    color: #667781;
+    font-size: 12px;
+}

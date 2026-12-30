@@ -1,0 +1,193 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ group.group_name }} - ChatConnect</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/chat.css') }}">
+</head>
+
+<body>
+
+<div class="chat-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="sidebar-header">
+            <h2>ChatConnect</h2>
+            <a href="{{ url_for('logout') }}">Logout</a>
+        </div>
+
+        <div class="profile">
+            <h3>{{ session.username }}</h3>
+            <p>Online</p>
+        </div>
+
+        <!-- PRIVATE CONTACTS -->
+        <div class="contacts">
+            <h3>Contacts</h3>
+
+            {% for user in users %}
+            <a href="{{ url_for('private_chat', receiver_id=user.id) }}"
+               class="contact-item">
+
+                <div class="contact-avatar">
+                    {{ user.username[0]|upper }}
+                </div>
+
+                <div class="contact-info">
+                    <h4>{{ user.username }}</h4>
+                    <p>Private chat</p>
+                </div>
+
+            </a>
+            {% endfor %}
+        </div>
+
+        <!-- GROUP LIST -->
+        <div class="contacts">
+            <h3>Groups</h3>
+
+            {% for chat_group in groups %}
+            <a href="{{ url_for('group_chat', group_id=chat_group.id) }}"
+               class="contact-item">
+
+                <div class="contact-avatar">
+                    {{ chat_group.group_name[0]|upper }}
+                </div>
+
+                <div class="contact-info">
+                    <h4>{{ chat_group.group_name }}</h4>
+                    <p>Group chat</p>
+                </div>
+
+            </a>
+            {% endfor %}
+        </div>
+
+        <!-- CURRENT GROUP MEMBERS -->
+        <div class="contacts">
+            <h3>Group Members ({{ members|length }})</h3>
+
+            {% for member in members %}
+            <div class="contact-item">
+
+                <div class="contact-avatar">
+                    {{ member.username[0]|upper }}
+                </div>
+
+                <div class="contact-info">
+                    <h4>{{ member.username }}</h4>
+
+                    {% if member.id == current_user_id %}
+                        <p>You</p>
+                    {% else %}
+                        <p>Group member</p>
+                    {% endif %}
+                </div>
+
+            </div>
+            {% endfor %}
+        </div>
+
+    </aside>
+
+    <!-- GROUP CHAT AREA -->
+    <main class="chat-area">
+
+        <div class="private-chat">
+
+            <div class="private-chat-header">
+
+                <div class="contact-avatar">
+                    {{ group.group_name[0]|upper }}
+                </div>
+
+                <div>
+                    <h3>{{ group.group_name }}</h3>
+                    <small>{{ members|length }} members</small>
+                </div>
+
+                <a href="{{ url_for('chat') }}"
+                   style="margin-left:auto;">
+                    Back
+                </a>
+
+            </div>
+
+            <!-- GROUP MESSAGES -->
+            <div class="messages-area" id="groupMessagesArea">
+
+                {% for message in messages %}
+
+                    {% if message.sender_id == current_user_id %}
+
+                        <div class="message sent">
+                            <div class="message-text">
+                                {{ message.message }}
+                            </div>
+
+                            <small class="message-time">
+                                {{ message.created_at.strftime('%I:%M %p') }}
+                            </small>
+                        </div>
+
+                    {% else %}
+
+                        <div class="message received">
+
+                            <strong class="group-sender-name">
+                                {{ message.sender_name }}
+                            </strong>
+
+                            <div class="message-text">
+                                {{ message.message }}
+                            </div>
+
+                            <small class="message-time">
+                                {{ message.created_at.strftime('%I:%M %p') }}
+                            </small>
+
+                        </div>
+
+                    {% endif %}
+
+                {% endfor %}
+
+            </div>
+
+            <!-- MESSAGE INPUT -->
+            <form class="message-input"
+                  id="groupMessageForm"
+                  data-group-id="{{ group.id }}"
+                  data-current-user-id="{{ current_user_id }}">
+
+                <input
+                    type="text"
+                    id="groupMessageInput"
+                    name="message"
+                    placeholder="Type a group message..."
+                    autocomplete="off"
+                    maxlength="5000"
+                    required
+                >
+
+                <button type="submit">Send</button>
+
+            </form>
+
+        </div>
+
+    </main>
+
+</div>
+
+<script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+<script src="{{ url_for('static', filename='js/chat.js') }}"></script>
+
+</body>
+</html>
